@@ -6,6 +6,7 @@ import 'package:mmf/core/error/submission_exception.dart';
 import 'package:mmf/data/datasources/form_remote_data_source.dart';
 import 'package:mmf/domain/entities/family_member.dart';
 import 'package:mmf/domain/entities/main_form.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FakeHttpClient extends http.BaseClient {
   final bool throwsClientException;
@@ -16,51 +17,82 @@ class FakeHttpClient extends http.BaseClient {
 
   final List<http.BaseRequest> requests = <http.BaseRequest>[];
 
-  FakeHttpClient({this.throwsClientException = false, this.statusCode = 200, this.body = '{"status":"success"}'});
+  FakeHttpClient({this.throwsClientException = false, this.statusCode = 200, this.body = '"7f1c2b8e-0000-4000-8000-000000000001"'});
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     requests.add(request);
     if (throwsClientException) throw http.ClientException('Failed to fetch');
-    return http.StreamedResponse(Stream<List<int>>.value(utf8.encode(body)), statusCode);
+    return http.StreamedResponse(Stream<List<int>>.value(utf8.encode(body)), statusCode, headers: <String, String>{'content-type': 'application/json'});
   }
 }
 
 void main() {
-  final MainForm form = MainForm(address: 'No 12, Main Street', admissionNo: 'A1', familiesCount: '1', ownership: 'Own', refNo: 'KJM-123456', route: 'Walewala', familyMembers: const <FamilyMember>[FamilyMember(fullName: 'Mohamed Rizwan')]);
+  final MainForm form = MainForm(
+    address: 'No 12, Main Street',
+    admissionNo: 'A1',
+    familiesCount: '1',
+    ownership: 'Own',
+    refNo: 'KJM-123456',
+    route: 'Walewala',
+    familyMembers: const <FamilyMember>[
+      FamilyMember(fullName: 'Mohamed Rizwan', relationship: 'Head of Family', schoolEducation: <String>['O/L', 'A/L']),
+    ],
+  );
 
-  Future<SubmissionException> failure(FakeHttpClient client) async {
+  SupabaseClient clientFor(FakeHttpClient httpClient) => SupabaseClient('https://test.supabase.co', 'test-key', httpClient: httpClient);
+
+  Future<SubmissionException> failure(FakeHttpClient httpClient) async {
     try {
-      await FormRemoteDataSourceImpl(client).submitForm(form);
+      await FormRemoteDataSourceImpl(clientFor(httpClient)).submitForm(form);
     } on SubmissionException catch (e) {
       return e;
     }
     fail('Expected a SubmissionException');
   }
 
+  String postgrestError(String code, String message) => jsonEncode(<String, Object?>{'code': code, 'details': null, 'hint': null, 'message': message});
+
   group('FormRemoteDataSourceImpl.submitForm', () {
-    test('sends the household as base64url JSON in a GET request', () async {
-      final FakeHttpClient client = FakeHttpClient();
+    test('posts the household to the submit_household function', () async {
+      final FakeHttpClient httpClient = FakeHttpClient();
 
-      await FormRemoteDataSourceImpl(client).submitForm(form);
+      await FormRemoteDataSourceImpl(clientFor(httpClient)).submitForm(form);
 
-      final http.BaseRequest request = client.requests.single;
-      expect(request.method, 'GET');
-      expect(request.url.queryParameters['method'], 'submit');
-      expect(jsonDecode(utf8.decode(base64Url.decode(request.url.queryParameters['data']!))), form.toJson());
+      final http.Request request = httpClient.requests.single as http.Request;
+      expect(request.method, 'POST');
+      expect(request.url.path, '/rest/v1/rpc/submit_household');
+      expect(jsonDecode(request.body), <String, Object?>{'payload': jsonDecode(jsonEncode(form.toJson()))});
     });
 
-    test('throws the script message for an error status', () async {
-      final SubmissionException exception = await failure(FakeHttpClient(body: '{"status":"error","message":"Duplicate reference number"}'));
+    test('sends list answers as JSON arrays with snake_case keys', () async {
+      final FakeHttpClient httpClient = FakeHttpClient();
 
-      expect(exception.message, 'Duplicate reference number');
-      expect(exception.toString(), 'Duplicate reference number');
+      await FormRemoteDataSourceImpl(clientFor(httpClient)).submitForm(form);
+
+      final Map<String, dynamic> payload = (jsonDecode((httpClient.requests.single as http.Request).body) as Map<String, dynamic>)['payload'] as Map<String, dynamic>;
+      final Map<String, dynamic> member = (payload['family_members'] as List<dynamic>).single as Map<String, dynamic>;
+      expect(payload['ref_no'], 'KJM-123456');
+      expect(member['full_name'], 'MOHAMED RIZWAN');
+      expect(member['school_education'], <String>['O/L', 'A/L']);
     });
 
-    test('throws a status-code message for a failed response', () async {
-      final SubmissionException exception = await failure(FakeHttpClient(statusCode: 500));
+    test('shows the database message for a rule the database enforces', () async {
+      final SubmissionException exception = await failure(FakeHttpClient(body: postgrestError('P0001', 'Please designate exactly one member as Head of Family.'), statusCode: 400));
 
-      expect(exception.message, 'Submission failed: 500');
+      expect(exception.message, 'Please designate exactly one member as Head of Family.');
+    });
+
+    test('reports a duplicate reference number as already submitted', () async {
+      final SubmissionException exception = await failure(FakeHttpClient(body: postgrestError('23505', 'duplicate key value violates unique constraint'), statusCode: 409));
+
+      expect(exception.message, 'This form has already been submitted.');
+    });
+
+    test('hides other database errors behind a generic message', () async {
+      final SubmissionException exception = await failure(FakeHttpClient(body: postgrestError('42501', 'permission denied for table households'), statusCode: 401));
+
+      expect(exception.message, 'Submission failed. Please try again.');
     });
 
     test('throws a network message when the request cannot be made', () async {

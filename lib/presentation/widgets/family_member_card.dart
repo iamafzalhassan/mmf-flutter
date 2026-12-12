@@ -12,39 +12,75 @@ class FamilyMemberCard extends StatelessWidget {
   final VoidCallback onRemove;
   final VoidCallback onTap;
 
+  Widget _buildHeadTag() => Container(
+    decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: AppColors.accentSoft),
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
+    child: const Text('Head', style: TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w500)),
+  );
+
+  Widget _buildActionButton({required Color color, required IconData icon, required VoidCallback onPressed, required String tooltip}) => IconButton(
+    icon: Icon(icon, size: AppSpacing.iconMd),
+    onPressed: onPressed,
+    style: IconButton.styleFrom(backgroundColor: AppColors.surface, fixedSize: const Size.square(AppSpacing.iconButtonSize), foregroundColor: color),
+    tooltip: tooltip,
+  );
+
   @override
   Widget build(BuildContext context) {
     final isHead = member.relationship == MainFormCubit.headOfFamily;
 
-    return Container(
-        decoration: BoxDecoration(
-            border: Border.all(color: isHead ? AppColors.green3 : AppColors.gray3, width: isHead ? AppSpacing.borderThick : AppSpacing.borderThin),
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            color: isHead ? AppColors.green2.withValues(alpha: 0.05) : AppColors.white5.withValues(alpha: 0.3)),
-        child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                onTap: onTap,
-                child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Row(children: [
-                      Container(
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: isHead ? AppColors.green2.withValues(alpha: 0.15) : AppColors.gray1),
-                          height: AppSpacing.avatarSize,
-                          width: AppSpacing.avatarSize,
-                          child: Icon(isHead ? Icons.star_rounded : Icons.person_rounded, color: isHead ? AppColors.green3 : AppColors.gray5, size: AppSpacing.iconLg)),
-                      const SizedBox(width: AppSpacing.lg),
-                      Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(member.fullName.isNotEmpty ? member.fullName : 'Unnamed Member', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.black, fontSize: 16, fontWeight: FontWeight.w600)),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(member.relationship.isNotEmpty ? member.relationship : 'No relationship set', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.gray5, fontSize: 14)),
-                        if (member.mobile.isNotEmpty) ...[const SizedBox(height: AppSpacing.xxs), Text(member.mobile, maxLines: 1, style: const TextStyle(color: AppColors.gray5, fontSize: 13))]
-                      ])),
-                      IconButton(color: AppColors.green3, icon: const Icon(Icons.edit_rounded), onPressed: onTap, tooltip: 'Edit member'),
-                      const SizedBox(width: AppSpacing.sm),
-                      IconButton(color: AppColors.red, icon: const Icon(Icons.delete_rounded), onPressed: onRemove, tooltip: 'Remove member')
-                    ])))));
+    return Material(
+      color: AppColors.surfaceMuted,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg), side: BorderSide(color: isHead ? AppColors.accent : AppColors.line, width: AppSpacing.borderThin)),
+      child: InkWell(
+        customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(color: isHead ? AppColors.accent : AppColors.surface, shape: BoxShape.circle),
+                height: AppSpacing.avatarSize,
+                width: AppSpacing.avatarSize,
+                child: Icon(isHead ? Icons.star_rounded : Icons.person_rounded, color: isHead ? AppColors.onInk : AppColors.muted, size: AppSpacing.iconLg),
+              ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(member.fullName.isNotEmpty ? member.fullName : 'Unnamed Member', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.ink, fontSize: 16, fontWeight: FontWeight.w500)),
+                        ),
+                        if (isHead) ...[const SizedBox(width: AppSpacing.sm), _buildHeadTag()],
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(member.relationship.isNotEmpty ? member.relationship : 'No relationship set', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.muted, fontSize: 14)),
+                    if (member.mobile.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Row(
+                        children: [
+                          const Icon(Icons.phone_rounded, color: AppColors.muted, size: AppSpacing.iconXs),
+                          const SizedBox(width: AppSpacing.xs),
+                          Flexible(child: Text(member.mobile, maxLines: 1, style: const TextStyle(color: AppColors.muted, fontSize: 13))),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              _buildActionButton(color: AppColors.ink, icon: Icons.edit_outlined, onPressed: onTap, tooltip: 'Edit member'),
+              const SizedBox(width: AppSpacing.xs),
+              _buildActionButton(color: AppColors.danger, icon: Icons.delete_outline_rounded, onPressed: onRemove, tooltip: 'Remove member'),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

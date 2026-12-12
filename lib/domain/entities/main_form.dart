@@ -14,12 +14,12 @@ class MainForm {
   MainForm({required this.address, required this.admissionNo, required this.familiesCount, required this.ownership, required this.refNo, required this.route, required this.familyMembers});
 
   Map<String, dynamic> toJson() => {
-        'address': DataSanitizer.sanitizeAddress(address),
-        'admissionNo': DataSanitizer.sanitizeAdmissionNo(admissionNo),
-        'familiesCount': DataSanitizer.sanitizeDigits(familiesCount),
-        'ownership': DataSanitizer.sanitizeString(ownership),
-        'refNo': DataSanitizer.sanitizeString(refNo),
-        'route': DataSanitizer.sanitizeString(route),
-        'familyMembers': familyMembers.map((m) => m.toJson()).toList()
-      };
+    'address': DataSanitizer.sanitizeAddress(address),
+    'admission_no': DataSanitizer.sanitizeAdmissionNo(admissionNo),
+    'families_count': DataSanitizer.sanitizeDigits(familiesCount),
+    'ownership': DataSanitizer.sanitizeString(ownership),
+    'ref_no': DataSanitizer.sanitizeString(refNo),
+    'route': DataSanitizer.sanitizeString(route),
+    'family_members': familyMembers.map((m) => m.toJson()).toList(),
+  };
 }

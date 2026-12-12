@@ -16,23 +16,28 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => Container(
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          boxShadow: [BoxShadow(blurRadius: AppSpacing.shadowBlurLg, color: AppColors.green3.withValues(alpha: 0.3), offset: const Offset(0, AppSpacing.shadowOffsetLg))],
-          color: AppColors.green3),
-      height: AppSpacing.controlHeight,
-      width: double.infinity,
-      child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              onTap: isLoading ? null : onPressed,
-              child: Center(
-                  child: isLoading
-                      ? const AppLoader(color: AppColors.white1)
-                      : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(text, style: const TextStyle(color: AppColors.white1, fontFamily: AppTheme.fontFamily, fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: 0.5)),
-                          if (icon != null) ...[const SizedBox(width: AppSpacing.sm), Icon(icon, color: AppColors.white1, size: AppSpacing.iconMd)]
-                        ])))));
+  Widget build(BuildContext context) => Material(
+    color: AppColors.ink,
+    shape: const StadiumBorder(),
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: isLoading ? null : onPressed,
+      child: SizedBox(
+        height: AppSpacing.controlHeight,
+        width: double.infinity,
+        child: Center(
+          child:
+              isLoading
+                  ? const AppLoader(color: AppColors.onInk)
+                  : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(text, style: const TextStyle(color: AppColors.onInk, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.2)),
+                      if (icon != null) ...[const SizedBox(width: AppSpacing.sm), Icon(icon, color: AppColors.accent, size: AppSpacing.iconMd)],
+                    ],
+                  ),
+        ),
+      ),
+    ),
+  );
 }

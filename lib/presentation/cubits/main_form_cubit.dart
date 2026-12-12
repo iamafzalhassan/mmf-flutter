@@ -2,12 +2,13 @@ import 'dart:math';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mmf/domain/entities/family_member.dart';
+import 'package:mmf/domain/entities/form_options.dart';
 import 'package:mmf/domain/entities/main_form.dart';
 import 'package:mmf/domain/usecases/submit_form.dart';
 import 'package:mmf/presentation/cubits/main_form_state.dart';
 
 class MainFormCubit extends Cubit<MainFormState> {
-  static const String headOfFamily = 'Head of Family';
+  static const String headOfFamily = FormOptions.headOfFamily;
 
   final SubmitForm _submitForm;
 
@@ -19,18 +20,23 @@ class MainFormCubit extends Cubit<MainFormState> {
     return true;
   }
 
-  void removeFamilyMember(int index) => emit(state.copyWith(familyMembers: [
+  void removeFamilyMember(int index) => emit(
+    state.copyWith(
+      familyMembers: [
         for (final (i, member) in state.familyMembers.indexed)
-          if (i != index) member
-      ]));
+          if (i != index) member,
+      ],
+    ),
+  );
 
   Future<void> submit({required bool fieldsValid}) async {
     if (state.familyMembers.isEmpty) return _reportError('Please add at least one family member.');
     if (!hasExistingHead()) return _reportError('Please designate one member as Head of Family.');
     if (!fieldsValid) return;
     emit(state.copyWith(isLoading: true, isSuccess: false));
-    final result =
-        await _submitForm(MainForm(address: state.address, admissionNo: state.admissionNo, familiesCount: state.familiesCount, ownership: state.ownership, refNo: state.refNo, route: state.route, familyMembers: state.familyMembers));
+    final result = await _submitForm(
+      MainForm(address: state.address, admissionNo: state.admissionNo, familiesCount: state.familiesCount, ownership: state.ownership, refNo: state.refNo, route: state.route, familyMembers: state.familyMembers),
+    );
     result.fold((failure) => emit(state.copyWith(errorMessage: failure.message, isLoading: false)), (_) => emit(MainFormState(isSuccess: true, refNo: _newRefNo())));
   }
 
@@ -52,7 +58,7 @@ class MainFormCubit extends Cubit<MainFormState> {
 
   void updateRoute(String value) => emit(state.copyWith(route: value));
 
-  static String _newRefNo() => 'KJM-${100000 + Random().nextInt(900000)}';
+  static String _newRefNo() => 'KJM-${DateTime.now().millisecondsSinceEpoch.toRadixString(36).toUpperCase()}${Random().nextInt(1296).toRadixString(36).padLeft(2, '0').toUpperCase()}';
 
   void _reportError(String message) {
     emit(state.copyWith());

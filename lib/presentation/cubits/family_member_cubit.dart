@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mmf/domain/entities/family_member.dart';
+import 'package:mmf/domain/entities/form_options.dart';
 import 'package:mmf/presentation/cubits/main_form_cubit.dart';
 
 class FamilyMemberCubit extends Cubit<FamilyMember> {
-  static const String vocationalCourse = 'Vocational Course';
+  static const String vocationalCourse = FormOptions.vocationalCourse;
 
   FamilyMemberCubit(super.initialState);
 
@@ -29,16 +30,16 @@ class FamilyMemberCubit extends Cubit<FamilyMember> {
   void updateGender(String value) => emit(state.copyWith(gender: value, relationship: relationshipsFor(value).contains(state.relationship) ? null : '', ulama: state.ulama.where(ulamaFor(value).contains).toList()));
 
   static List<String> relationshipsFor(String gender) => switch (gender) {
-        'Male' => const [MainFormCubit.headOfFamily, 'Spouse', 'Son', 'Father', 'Brother', 'Grandson', 'Other'],
-        'Female' => const [MainFormCubit.headOfFamily, 'Spouse', 'Daughter', 'Mother', 'Sister', 'Granddaughter', 'Other'],
-        _ => const [MainFormCubit.headOfFamily, 'Spouse', 'Son', 'Daughter', 'Father', 'Mother', 'Brother', 'Sister', 'Grandson', 'Granddaughter', 'Other'],
-      };
+    'Male' => const [MainFormCubit.headOfFamily, 'Spouse', 'Son', 'Father', 'Brother', 'Grandson', 'Other'],
+    'Female' => const [MainFormCubit.headOfFamily, 'Spouse', 'Daughter', 'Mother', 'Sister', 'Granddaughter', 'Other'],
+    _ => FormOptions.relationships,
+  };
 
   static List<String> ulamaFor(String gender) => switch (gender) {
-        'Male' => const ['Hafiz', 'Alim'],
-        'Female' => const ['Hafiza', 'Alima'],
-        _ => const ['Hafiz', 'Hafiza', 'Alim', 'Alima'],
-      };
+    'Male' => const ['Hafiz', 'Alim'],
+    'Female' => const ['Hafiza', 'Alima'],
+    _ => FormOptions.ulama,
+  };
 
   void updateMobile(String value) => emit(state.copyWith(mobile: value));
 

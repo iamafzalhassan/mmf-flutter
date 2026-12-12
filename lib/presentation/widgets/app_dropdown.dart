@@ -17,44 +17,52 @@ class AppDropdown extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   Widget _buildSheet(BuildContext context) => SafeArea(
-      top: false,
-      child: Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.md),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: AppColors.gray3),
-                height: AppSpacing.sheetHandleHeight,
-                margin: const EdgeInsets.only(bottom: AppSpacing.lg),
-                width: AppSpacing.sheetHandleWidth),
-            Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                child: Row(children: [Text(label, style: const TextStyle(color: AppColors.black, fontFamily: AppTheme.fontFamily, fontSize: 18, fontWeight: FontWeight.w600))])),
-            const SizedBox(height: AppSpacing.lg),
-            const Divider(height: AppSpacing.none),
-            Flexible(child: ListView(shrinkWrap: true, children: [for (final item in items) _buildOption(context, item)]))
-          ])));
+    top: false,
+    child: Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: AppColors.line),
+            height: AppSpacing.sheetHandleHeight,
+            margin: const EdgeInsets.only(bottom: AppSpacing.lg),
+            width: AppSpacing.sheetHandleWidth,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            child: Row(children: [Text(label, style: const TextStyle(color: AppColors.ink, fontFamily: AppTheme.fontFamily, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.3))]),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          const Divider(height: AppSpacing.none),
+          Flexible(child: ListView(shrinkWrap: true, children: [for (final item in items) _buildOption(context, item)])),
+        ],
+      ),
+    ),
+  );
 
   Widget _buildOption(BuildContext context, String item) {
     final isSelected = item == value;
     return ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.xs),
-        onTap: () {
-          onChanged(item);
-          Navigator.pop(context);
-        },
-        title: Text(item, style: TextStyle(color: isSelected ? AppColors.green3 : AppColors.black, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400)),
-        trailing: isSelected ? const Icon(Icons.check_circle_rounded, color: AppColors.green3, size: AppSpacing.iconLg) : null);
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.xs),
+      onTap: () {
+        onChanged(item);
+        Navigator.pop(context);
+      },
+      title: Text(item, style: TextStyle(color: AppColors.ink, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400)),
+      trailing: isSelected ? const Icon(Icons.check_circle_rounded, color: AppColors.accent, size: AppSpacing.iconLg) : null,
+    );
   }
 
   @override
   Widget build(BuildContext context) => AppTextField(
-      key: ValueKey(value),
-      hintText: 'Select ${label.toLowerCase()}',
-      initialValue: value,
-      isRequired: isRequired,
-      label: label,
-      onTap: () =>
-          showModalBottomSheet(backgroundColor: AppColors.white1, builder: _buildSheet, context: context, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.md))), useSafeArea: true),
-      readOnly: true,
-      suffixIcon: const Icon(Icons.arrow_drop_down_circle_outlined, color: AppColors.gray5, size: AppSpacing.iconMd));
+    key: ValueKey(value),
+    hintText: 'Select ${label.toLowerCase()}',
+    initialValue: value,
+    isRequired: isRequired,
+    label: label,
+    onTap: () => showModalBottomSheet(builder: _buildSheet, context: context, useSafeArea: true),
+    readOnly: true,
+    suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.muted, size: AppSpacing.iconMd),
+  );
 }

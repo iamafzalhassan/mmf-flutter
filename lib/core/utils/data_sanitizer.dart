@@ -6,7 +6,7 @@ abstract final class DataSanitizer {
 
   static String sanitizeDigits(String value) => value.replaceAll(RegExp(r'\D'), '');
 
-  static String sanitizeList(List<String> values) => values.where((item) => item.trim().isNotEmpty).map(sanitizeString).join(', ');
+  static List<String> sanitizeList(List<String> values) => values.where((item) => item.trim().isNotEmpty).map(sanitizeString).toList();
 
   static String sanitizeString(String value) => value.toUpperCase().trim().replaceAll(RegExp(r'\s+'), ' ').replaceAllMapped(RegExp(r'\s+([.,!?;:])'), (match) => match[1]!).replaceAll(RegExp(r'\(\s+'), '(').replaceAll(RegExp(r'\s+\)'), ')');
 

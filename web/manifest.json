@@ -1,5 +1,5 @@
 {
-    "background_color": "#D4EDD4",
+    "background_color": "#F1F2F1",
     "description": "Mahalla Members Form",
     "display": "standalone",
     "icons": [
@@ -31,5 +31,5 @@
     "prefer_related_applications": false,
     "short_name": "MMF",
     "start_url": ".",
-    "theme_color": "#7ED957"
+    "theme_color": "#F1F2F1"
 }

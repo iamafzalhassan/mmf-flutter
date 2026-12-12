@@ -1,38 +1,38 @@
-import 'dart:convert';
+import 'dart:async';
 
 import 'package:http/http.dart' as http;
 import 'package:mmf/core/error/submission_exception.dart';
 import 'package:mmf/domain/entities/main_form.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract interface class FormRemoteDataSource {
   Future<void> submitForm(MainForm mainForm);
 }
 
 class FormRemoteDataSourceImpl implements FormRemoteDataSource {
-  static const String _scriptUrl = 'https://script.google.com/macros/s/AKfycbxkIhMQDig84ZegqcJDqfIS3-lxxiKNA9W1rW2t5fj4k87kA0PdOFkhB3ifjFT6hXX8zw/exec';
+  static const String _duplicateCode = '23505';
+  static const String _raisedCode = 'P0001';
 
-  final http.Client _client;
+  static const Duration _timeout = Duration(seconds: 30);
+
+  final SupabaseClient _client;
 
   FormRemoteDataSourceImpl(this._client);
 
   @override
   Future<void> submitForm(MainForm mainForm) async {
-    final uri = Uri.parse(_scriptUrl).replace(queryParameters: {'data': base64Url.encode(utf8.encode(jsonEncode(mainForm.toJson()))), 'method': 'submit'});
-    final http.Response response;
     try {
-      response = await _client.get(uri).timeout(const Duration(seconds: 30), onTimeout: () => throw const SubmissionException('Request timeout - please try again'));
+      await _client.rpc<void>('submit_household', params: {'payload': mainForm.toJson()}).timeout(_timeout);
+    } on TimeoutException {
+      throw const SubmissionException('Request timeout - please try again');
+    } on PostgrestException catch (e) {
+      throw SubmissionException(switch (e.code) {
+        _duplicateCode => 'This form has already been submitted.',
+        _raisedCode => e.message,
+        _ => 'Submission failed. Please try again.',
+      });
     } on http.ClientException {
       throw const SubmissionException('Network error. Please check your connection.');
     }
-    if (response.statusCode != 200 && response.statusCode != 302) throw SubmissionException('Submission failed: ${response.statusCode}');
-    final Object? body;
-    try {
-      body = jsonDecode(response.body);
-    } on FormatException {
-      return;
-    }
-    if (body is Map && body['status'] == 'success') return;
-    if (body is Map && body['status'] == 'error') throw SubmissionException(body['message']?.toString() ?? 'Submission failed');
-    throw SubmissionException('Submission failed: ${response.statusCode}');
   }
 }

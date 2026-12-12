@@ -20,8 +20,8 @@ void main() {
       expect(DataSanitizer.sanitizeNic('2000-1234 5678'), '200012345678');
     });
 
-    test('drops blank multi-select answers and joins the sanitised rest', () {
-      expect(DataSanitizer.sanitizeList(<String>['o/l', '  ', ' a/l ']), 'O/L, A/L');
+    test('drops blank multi-select answers and keeps the sanitised rest as a list', () {
+      expect(DataSanitizer.sanitizeList(<String>['o/l', '  ', ' a/l ']), <String>['O/L', 'A/L']);
     });
   });
 }
