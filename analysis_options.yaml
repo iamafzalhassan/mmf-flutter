@@ -7,3 +7,7 @@ linter:
   rules:
     directives_ordering: true
     slash_for_doc_comments: false
+analyzer:
+  exclude:
+    - build/**
+    - web/**
