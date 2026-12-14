@@ -75,7 +75,7 @@ void main() {
       expect(repository.submitted, isEmpty);
     });
 
-    test('submits a valid household and resets the form', () async {
+    test('submits a valid household, clears the form and keeps the submitted reference', () async {
       cubit
         ..updateAddress('No 12, Main Street')
         ..updateRoute('Walewala')
@@ -90,7 +90,25 @@ void main() {
       expect(cubit.state.isSuccess, isTrue);
       expect(cubit.state.familyMembers, isEmpty);
       expect(cubit.state.address, isEmpty);
+      expect(cubit.state.refNo, refNo);
+    });
+  });
+
+  group('MainFormCubit.startNewForm', () {
+    test('leaves the success state with a fresh reference', () async {
+      cubit
+        ..updateAddress('No 12, Main Street')
+        ..addFamilyMember(member(relationship: 'Head of Family'));
+      await cubit.submit(fieldsValid: true);
+      final String submittedRefNo = cubit.state.refNo;
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+
+      cubit.startNewForm();
+
+      expect(cubit.state.isSuccess, isFalse);
+      expect(cubit.state.familyMembers, isEmpty);
       expect(cubit.state.refNo, startsWith('KJM-'));
+      expect(cubit.state.refNo, isNot(submittedRefNo));
     });
   });
 

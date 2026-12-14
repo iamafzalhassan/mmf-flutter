@@ -10,6 +10,7 @@ abstract final class AppSpacing {
   static const double iconLg = 24;
   static const double iconMd = 20;
   static const double iconSm = 16;
+  static const double iconXl = 44;
   static const double iconXs = 14;
   static const double lg = 16;
   static const double loaderRadius = 10;
@@ -29,6 +30,7 @@ abstract final class AppSpacing {
   static const double sm = 8;
   static const double snackBarTopOffset = 100;
   static const double statusDotSize = 8;
+  static const double successBadgeSize = 88;
   static const double tileMinWidth = 360;
   static const double twoPaneMinWidth = 960;
   static const double xl = 20;

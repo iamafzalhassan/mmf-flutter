@@ -17,6 +17,7 @@ import 'package:mmf/presentation/widgets/page_title.dart';
 import 'package:mmf/presentation/widgets/primary_button.dart';
 import 'package:mmf/presentation/widgets/section_card.dart';
 import 'package:mmf/presentation/widgets/snack_bars.dart';
+import 'package:mmf/presentation/widgets/submission_success_view.dart';
 import 'package:mmf/presentation/widgets/two_pane.dart';
 
 class MahallaFormPage extends StatefulWidget {
@@ -96,6 +97,7 @@ class _MahallaFormPageState extends State<MahallaFormPage> {
     body: BlocConsumer<MainFormCubit, MainFormState>(
       builder: (context, state) {
         final cubit = context.read<MainFormCubit>();
+        if (state.isSuccess) return SubmissionSuccessView(onNewForm: cubit.startNewForm, refNo: state.refNo);
         return SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: SafeArea(
@@ -118,14 +120,8 @@ class _MahallaFormPageState extends State<MahallaFormPage> {
           ),
         );
       },
-      listener: (context, state) {
-        if (state.errorMessage != null) {
-          context.showErrorSnackBar(state.errorMessage!);
-        } else if (state.isSuccess) {
-          context.showSuccessSnackBar('Form submitted successfully.');
-        }
-      },
-      listenWhen: (previous, current) => previous.isSuccess != current.isSuccess || previous.errorMessage != current.errorMessage,
+      listener: (context, state) => context.showErrorSnackBar(state.errorMessage!),
+      listenWhen: (previous, current) => current.errorMessage != null && previous.errorMessage != current.errorMessage,
     ),
   );
 }

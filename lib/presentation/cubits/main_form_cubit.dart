@@ -29,6 +29,8 @@ class MainFormCubit extends Cubit<MainFormState> {
     ),
   );
 
+  void startNewForm() => emit(MainFormState(refNo: _newRefNo()));
+
   Future<void> submit({required bool fieldsValid}) async {
     if (state.familyMembers.isEmpty) return _reportError('Please add at least one family member.');
     if (!hasExistingHead()) return _reportError('Please designate one member as Head of Family.');
@@ -37,7 +39,7 @@ class MainFormCubit extends Cubit<MainFormState> {
     final result = await _submitForm(
       MainForm(address: state.address, admissionNo: state.admissionNo, familiesCount: state.familiesCount, ownership: state.ownership, refNo: state.refNo, route: state.route, familyMembers: state.familyMembers),
     );
-    result.fold((failure) => emit(state.copyWith(errorMessage: failure.message, isLoading: false)), (_) => emit(MainFormState(isSuccess: true, refNo: _newRefNo())));
+    result.fold((failure) => emit(state.copyWith(errorMessage: failure.message, isLoading: false)), (_) => emit(MainFormState(isSuccess: true, refNo: state.refNo)));
   }
 
   bool hasExistingHead({int? excludeIndex}) => state.familyMembers.indexed.any((entry) => entry.$1 != excludeIndex && entry.$2.relationship == headOfFamily);
