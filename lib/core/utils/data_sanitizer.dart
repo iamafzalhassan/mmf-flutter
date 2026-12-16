@@ -1,6 +1,5 @@
 abstract final class DataSanitizer {
-  static String sanitizeAddress(String address) =>
-      address.toUpperCase().trim().replaceAll(RegExp(r'\s+'), ' ').replaceAll(RegExp(r',+'), ',').replaceAll(RegExp(r'\s+,'), ',').replaceAll(RegExp(r',\s*'), ', ').replaceAll(RegExp(r',\s*$'), '');
+  static String sanitizeAddress(String address) => address.toUpperCase().trim().replaceAll(RegExp(r'\s+'), ' ').replaceAll(RegExp(r',+'), ',').replaceAll(RegExp(r'\s+,'), ',').replaceAll(RegExp(r',\s*'), ', ').replaceAll(RegExp(r',\s*$'), '');
 
   static String sanitizeAdmissionNo(String admissionNo) => admissionNo.toUpperCase().trim().replaceAll(RegExp(r'\s+'), ' ').replaceAll(RegExp(r'[^\dA-Z\-/\s]'), '');
 
