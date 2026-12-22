@@ -116,8 +116,6 @@ tool/                       PowerShell scripts to run, build and deploy
 4. **Run** with `.\tool\run_web.ps1`, or `flutter run -d chrome --dart-define-from-file=.env.json`.
 5. **Deploy** with `.\tool\deploy_web.ps1`, which runs `flutter build web --dart-define-from-file=.env.json` and then `firebase deploy --only hosting`. Hosting serves `build/web` and rewrites every path to `index.html`, so `/admin` works on the live site.
 
-`pubspec.yaml` pins `shared_preferences_foundation` below 2.6. From 2.6 it depends on `objective_c`, whose native build step fails when the Flutter SDK path contains a space. The package is only used on iOS and macOS, so the web app is unaffected.
-
 ## Testing
 
 Unit tests live in `test/`, mirroring the `lib/` path of the code they cover, with hand-written fakes:
