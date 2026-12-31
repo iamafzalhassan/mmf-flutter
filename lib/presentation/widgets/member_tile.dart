@@ -30,12 +30,7 @@ class MemberTile extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xxs),
-        Text(
-          [member.relationship, member.gender, if (member.age.isNotEmpty) '${member.age} yrs'].where((part) => part.isNotEmpty).join(' · '),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: AppColors.muted, fontSize: 14),
-        ),
+        Text([member.relationship, member.gender, if (member.age.isNotEmpty) '${member.age} yrs'].where((part) => part.isNotEmpty).join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.muted, fontSize: 14)),
         const SizedBox(height: AppSpacing.md),
         Wrap(
           runSpacing: AppSpacing.xs,

@@ -20,14 +20,7 @@ class MainFormCubit extends Cubit<MainFormState> {
     return true;
   }
 
-  void removeFamilyMember(int index) => emit(
-    state.copyWith(
-      familyMembers: [
-        for (final (i, member) in state.familyMembers.indexed)
-          if (i != index) member,
-      ],
-    ),
-  );
+  void removeFamilyMember(int index) => emit(state.copyWith(familyMembers: [for (final (i, member) in state.familyMembers.indexed) if (i != index) member]));
 
   void startNewForm() => emit(MainFormState(refNo: _newRefNo()));
 
@@ -36,9 +29,7 @@ class MainFormCubit extends Cubit<MainFormState> {
     if (!hasExistingHead()) return _reportError('Please designate one member as Head of Family.');
     if (!fieldsValid) return;
     emit(state.copyWith(isLoading: true, isSuccess: false));
-    final result = await _submitForm(
-      MainForm(address: state.address, admissionNo: state.admissionNo, familiesCount: state.familiesCount, ownership: state.ownership, refNo: state.refNo, route: state.route, familyMembers: state.familyMembers),
-    );
+    final result = await _submitForm(MainForm(address: state.address, admissionNo: state.admissionNo, familiesCount: state.familiesCount, ownership: state.ownership, refNo: state.refNo, route: state.route, familyMembers: state.familyMembers));
     result.fold((failure) => emit(state.copyWith(errorMessage: failure.message, isLoading: false)), (_) => emit(MainFormState(isSuccess: true, refNo: state.refNo)));
   }
 

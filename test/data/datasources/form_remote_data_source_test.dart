@@ -28,17 +28,7 @@ class FakeHttpClient extends http.BaseClient {
 }
 
 void main() {
-  final MainForm form = MainForm(
-    address: 'No 12, Main Street',
-    admissionNo: 'A1',
-    familiesCount: '1',
-    ownership: 'Own',
-    refNo: 'KJM-123456',
-    route: 'Walewala',
-    familyMembers: const <FamilyMember>[
-      FamilyMember(fullName: 'Mohamed Rizwan', relationship: 'Head of Family', schoolEducation: <String>['O/L', 'A/L']),
-    ],
-  );
+  final MainForm form = MainForm(address: 'No 12, Main Street', admissionNo: 'A1', familiesCount: '1', ownership: 'Own', refNo: 'KJM-123456', route: 'Walewala', familyMembers: const <FamilyMember>[FamilyMember(fullName: 'Mohamed Rizwan', relationship: 'Head of Family', schoolEducation: <String>['O/L', 'A/L'])]);
 
   SupabaseClient clientFor(FakeHttpClient httpClient) => SupabaseClient('https://test.supabase.co', 'test-key', httpClient: httpClient);
 

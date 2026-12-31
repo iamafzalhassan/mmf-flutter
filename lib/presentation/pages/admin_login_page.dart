@@ -27,40 +27,39 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: BlocConsumer<AdminAuthCubit, AdminAuthState>(
-      builder:
-          (context, state) => Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: AppSpacing.maxLoginWidth),
-                child: AutofillGroup(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const EyebrowLabel('Admin panel'),
-                      const SizedBox(height: AppSpacing.md),
-                      const PageTitle('Sign in'),
-                      const SizedBox(height: AppSpacing.xs),
-                      const Text('View submitted households and members.', style: TextStyle(color: AppColors.muted, fontSize: 15)),
-                      const SizedBox(height: AppSpacing.xxl),
-                      SurfaceCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            AppTextField(hintText: 'you@example.com', keyboardType: TextInputType.emailAddress, label: 'Email', onChanged: (value) => _email = value),
-                            const SizedBox(height: AppSpacing.xl),
-                            AppTextField(hintText: 'Enter password', label: 'Password', obscureText: true, onChanged: (value) => _password = value, onFieldSubmitted: (_) => _signIn()),
-                            const SizedBox(height: AppSpacing.xxl),
-                            PrimaryButton(icon: Icons.arrow_forward_rounded, isLoading: state.isLoading, onPressed: _signIn, text: 'Sign In'),
-                          ],
-                        ),
-                      ),
-                    ],
+      builder: (context, state) => Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppSpacing.maxLoginWidth),
+            child: AutofillGroup(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const EyebrowLabel('Admin panel'),
+                  const SizedBox(height: AppSpacing.md),
+                  const PageTitle('Sign in'),
+                  const SizedBox(height: AppSpacing.xs),
+                  const Text('View submitted households and members.', style: TextStyle(color: AppColors.muted, fontSize: 15)),
+                  const SizedBox(height: AppSpacing.xxl),
+                  SurfaceCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppTextField(hintText: 'you@example.com', keyboardType: TextInputType.emailAddress, label: 'Email', onChanged: (value) => _email = value),
+                        const SizedBox(height: AppSpacing.xl),
+                        AppTextField(hintText: 'Enter password', label: 'Password', obscureText: true, onChanged: (value) => _password = value, onFieldSubmitted: (_) => _signIn()),
+                        const SizedBox(height: AppSpacing.xxl),
+                        PrimaryButton(icon: Icons.arrow_forward_rounded, isLoading: state.isLoading, onPressed: _signIn, text: 'Sign In'),
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
           ),
+        ),
+      ),
       listener: (context, state) => context.showErrorSnackBar(state.errorMessage!),
       listenWhen: (previous, current) => current.errorMessage != null && previous != current,
     ),

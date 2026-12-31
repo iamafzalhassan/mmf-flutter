@@ -29,33 +29,11 @@ class HouseholdDetailPage extends StatelessWidget {
         ],
       ),
       const SizedBox(height: AppSpacing.xs),
-      ..._buildRows({
-        'Relationship': member.relationship,
-        'Gender': member.gender,
-        'Age': member.age,
-        'Mobile': member.mobile,
-        'WhatsApp': member.whatsappNo,
-        'NIC': member.nationalIdNo,
-        'Civil Status': member.civilStatus,
-        'Status': member.status,
-        'Occupation': member.occupation,
-        'Special Needs': member.specialNeeds.join(', '),
-        'School Education': member.schoolEducation.join(', '),
-        'A/L Year': member.alYear,
-        'Professional Qualifications': member.professionalQualifications.join(', '),
-        'Qualification Details': member.professionalQualificationsDetails,
-        'Vocational Course': member.vocationalCourseDetails,
-        'Madarasa Education': member.madarasa.join(', '),
-        'Ulama Qualifications': member.ulama.join(', '),
-        'Zakath': member.zakath,
-      }),
+      ..._buildRows({'Relationship': member.relationship, 'Gender': member.gender, 'Age': member.age, 'Mobile': member.mobile, 'WhatsApp': member.whatsappNo, 'NIC': member.nationalIdNo, 'Civil Status': member.civilStatus, 'Status': member.status, 'Occupation': member.occupation, 'Special Needs': member.specialNeeds.join(', '), 'School Education': member.schoolEducation.join(', '), 'A/L Year': member.alYear, 'Professional Qualifications': member.professionalQualifications.join(', '), 'Qualification Details': member.professionalQualificationsDetails, 'Vocational Course': member.vocationalCourseDetails, 'Madarasa Education': member.madarasa.join(', '), 'Ulama Qualifications': member.ulama.join(', '), 'Zakath': member.zakath}),
     ],
   );
 
-  List<Widget> _buildRows(Map<String, String> rows) => [
-    for (final entry in rows.entries)
-      if (entry.value.trim().isNotEmpty) DetailRow(label: entry.key, value: entry.value),
-  ];
+  List<Widget> _buildRows(Map<String, String> rows) => [for (final entry in rows.entries) if (entry.value.trim().isNotEmpty) DetailRow(label: entry.key, value: entry.value)];
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -73,25 +51,12 @@ class HouseholdDetailPage extends StatelessWidget {
             PageTitle(household.head?.fullName ?? household.refNo),
             const SizedBox(height: AppSpacing.xxl),
             TwoPane(
-              leading: [
-                SectionCard(
-                  number: '01',
-                  title: 'Household',
-                  children: _buildRows({
-                    'Reference No': household.refNo,
-                    'Admission No': household.admissionNo,
-                    'Address': household.address,
-                    'Route': household.route,
-                    'House Ownership': household.ownership,
-                    'Families in Home': '${household.familiesCount}',
-                    'Members': '${household.members.length} (${household.maleCount} male, ${household.femaleCount} female)',
-                    'Submitted': DateFormatter.dateTime(household.createdAt),
-                  }),
-                ),
-              ],
-              trailing: [
-                SectionCard(number: '02', title: 'Family Members', children: [for (final (index, member) in household.members.indexed) _buildMember(index, member)]),
-              ],
+              leading: [SectionCard(
+                number: '01',
+                title: 'Household',
+                children: _buildRows({'Reference No': household.refNo, 'Admission No': household.admissionNo, 'Address': household.address, 'Route': household.route, 'House Ownership': household.ownership, 'Families in Home': '${household.familiesCount}', 'Members': '${household.members.length} (${household.maleCount} male, ${household.femaleCount} female)', 'Submitted': DateFormatter.dateTime(household.createdAt)}),
+              )],
+              trailing: [SectionCard(number: '02', title: 'Family Members', children: [for (final (index, member) in household.members.indexed) _buildMember(index, member)])],
             ),
             const SizedBox(height: AppSpacing.xxl),
           ],

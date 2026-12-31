@@ -23,17 +23,5 @@ class HouseholdsCubit extends Cubit<HouseholdsState> {
 
   void showView(HouseholdsView view) => emit(state.copyWith(view: view));
 
-  void _emitFiltered(List<Household> households, HouseholdFilter filter) => emit(
-    state.copyWith(
-      filter: filter,
-      households: households,
-      isLoading: false,
-      visibleHouseholds: households.where(filter.matchesHousehold).toList(),
-      visibleMembers: [
-        for (final household in households)
-          for (final member in household.members)
-            if (filter.matchesMember(household, member)) (household, member),
-      ],
-    ),
-  );
+  void _emitFiltered(List<Household> households, HouseholdFilter filter) => emit(state.copyWith(filter: filter, households: households, isLoading: false, visibleHouseholds: households.where(filter.matchesHousehold).toList(), visibleMembers: [for (final household in households) for (final member in household.members) if (filter.matchesMember(household, member)) (household, member)]));
 }

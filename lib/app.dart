@@ -20,13 +20,6 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => serviceLocator<MainFormCubit>(),
-    child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      onGenerateInitialRoutes: (name) => [_route(name)],
-      onGenerateRoute: (settings) => _route(settings.name),
-      scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: false),
-      theme: AppTheme.light,
-      title: 'Mahalla Members Form',
-    ),
+    child: MaterialApp(debugShowCheckedModeBanner: false, onGenerateInitialRoutes: (name) => [_route(name)], onGenerateRoute: (settings) => _route(settings.name), scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: false), theme: AppTheme.light, title: 'Mahalla Members Form'),
   );
 }

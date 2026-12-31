@@ -13,10 +13,7 @@ class SurfaceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(AppRadius.card),
-      boxShadow: [BoxShadow(blurRadius: AppSpacing.shadowBlurCard, color: AppColors.ink.withValues(alpha: 0.04), offset: const Offset(AppSpacing.none, AppSpacing.shadowOffsetCard))],
-    ),
+    decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.card), boxShadow: [BoxShadow(blurRadius: AppSpacing.shadowBlurCard, color: AppColors.ink.withValues(alpha: 0.04), offset: const Offset(AppSpacing.none, AppSpacing.shadowOffsetCard))]),
     child: Material(
       color: AppColors.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.card)),

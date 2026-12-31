@@ -7,17 +7,7 @@ import 'package:mmf/domain/entities/household_filter.dart';
 void main() {
   const FamilyMember head = FamilyMember(age: '42', fullName: 'MOHAMED RIZWAN', gender: 'MALE', mobile: '0771234567', nationalIdNo: '198412345678', relationship: 'HEAD OF FAMILY', schoolEducation: <String>['O/L']);
   const FamilyMember daughter = FamilyMember(age: '19', fullName: 'AYSHA RIZWAN', gender: 'FEMALE', relationship: 'DAUGHTER', schoolEducation: <String>['O/L', 'A/L']);
-  final Household household = Household(
-    familiesCount: 1,
-    address: 'NO 12, MAIN STREET',
-    admissionNo: 'A1',
-    id: 'h1',
-    ownership: 'OWN',
-    refNo: 'KJM-123456',
-    route: 'WALEWALA',
-    members: const <FamilyMember>[head, daughter],
-    createdAt: DateTime(2026),
-  );
+  final Household household = Household(familiesCount: 1, address: 'NO 12, MAIN STREET', admissionNo: 'A1', id: 'h1', ownership: 'OWN', refNo: 'KJM-123456', route: 'WALEWALA', members: const <FamilyMember>[head, daughter], createdAt: DateTime(2026));
 
   group('HouseholdFilter search', () {
     test('matches every member when empty', () {
@@ -93,10 +83,7 @@ void main() {
     });
 
     test('a new search keeps the filters', () {
-      expect(
-        const HouseholdFilter(minAge: 18, criteria: <FilterCriterion, String>{FilterCriterion.route: 'Walewala'}).withQuery('aysha'),
-        const HouseholdFilter(minAge: 18, query: 'aysha', criteria: <FilterCriterion, String>{FilterCriterion.route: 'Walewala'}),
-      );
+      expect(const HouseholdFilter(minAge: 18, criteria: <FilterCriterion, String>{FilterCriterion.route: 'Walewala'}).withQuery('aysha'), const HouseholdFilter(minAge: 18, query: 'aysha', criteria: <FilterCriterion, String>{FilterCriterion.route: 'Walewala'}));
     });
   });
 }

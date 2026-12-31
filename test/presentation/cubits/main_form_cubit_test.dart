@@ -18,26 +18,7 @@ class FakeFormRepository implements FormRepository {
 }
 
 void main() {
-  FamilyMember member({required String relationship}) => FamilyMember(
-      age: '42',
-      alYear: '',
-      civilStatus: 'Married',
-      fullName: 'Mohamed Rizwan',
-      gender: 'Male',
-      mobile: '0771234567',
-      nationalIdNo: '198412345678',
-      occupation: 'Teacher',
-      professionalQualificationsDetails: '',
-      relationship: relationship,
-      status: 'Working Only',
-      vocationalCourseDetails: '',
-      whatsappNo: '',
-      zakath: 'No',
-      madarasa: const <String>[],
-      professionalQualifications: const <String>[],
-      schoolEducation: const <String>[],
-      specialNeeds: const <String>[],
-      ulama: const <String>[]);
+  FamilyMember member({required String relationship}) => FamilyMember(age: '42', alYear: '', civilStatus: 'Married', fullName: 'Mohamed Rizwan', gender: 'Male', mobile: '0771234567', nationalIdNo: '198412345678', occupation: 'Teacher', professionalQualificationsDetails: '', relationship: relationship, status: 'Working Only', vocationalCourseDetails: '', whatsappNo: '', zakath: 'No', madarasa: const <String>[], professionalQualifications: const <String>[], schoolEducation: const <String>[], specialNeeds: const <String>[], ulama: const <String>[]);
 
   late FakeFormRepository repository;
   late MainFormCubit cubit;

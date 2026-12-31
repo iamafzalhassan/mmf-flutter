@@ -27,27 +27,13 @@ class AdminDashboardPage extends StatelessWidget {
     children: [
       const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [EyebrowLabel('Admin panel'), SizedBox(height: AppSpacing.md), PageTitle('Mahalla Members')])),
       if (hasSidePanel) ...[Flexible(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: AppSpacing.searchMaxWidth), child: _buildSearch(context))), const SizedBox(width: AppSpacing.md)],
-      IconButton(
-        icon: state.isLoading ? const AppLoader() : const Icon(Icons.refresh_rounded, size: AppSpacing.iconMd),
-        onPressed: state.isLoading ? null : context.read<HouseholdsCubit>().load,
-        style: IconButton.styleFrom(backgroundColor: AppColors.surface, disabledBackgroundColor: AppColors.surface, fixedSize: const Size.square(AppSpacing.minTouchTarget), foregroundColor: AppColors.ink),
-        tooltip: 'Refresh',
-      ),
+      IconButton(icon: state.isLoading ? const AppLoader() : const Icon(Icons.refresh_rounded, size: AppSpacing.iconMd), onPressed: state.isLoading ? null : context.read<HouseholdsCubit>().load, style: IconButton.styleFrom(backgroundColor: AppColors.surface, disabledBackgroundColor: AppColors.surface, fixedSize: const Size.square(AppSpacing.minTouchTarget), foregroundColor: AppColors.ink), tooltip: 'Refresh'),
       const SizedBox(width: AppSpacing.sm),
-      IconButton(
-        icon: const Icon(Icons.logout_rounded, size: AppSpacing.iconMd),
-        onPressed: context.read<AdminAuthCubit>().signOut,
-        style: IconButton.styleFrom(backgroundColor: AppColors.ink, fixedSize: const Size.square(AppSpacing.minTouchTarget), foregroundColor: AppColors.onInk),
-        tooltip: 'Sign out',
-      ),
+      IconButton(icon: const Icon(Icons.logout_rounded, size: AppSpacing.iconMd), onPressed: context.read<AdminAuthCubit>().signOut, style: IconButton.styleFrom(backgroundColor: AppColors.ink, fixedSize: const Size.square(AppSpacing.minTouchTarget), foregroundColor: AppColors.onInk), tooltip: 'Sign out'),
     ],
   );
 
-  Widget _buildSearch(BuildContext context) => TextField(
-    decoration: const InputDecoration(fillColor: AppColors.fieldStrong, hintText: 'Search name, NIC, phone, reference no or address', prefixIcon: Icon(Icons.search_rounded, color: AppColors.muted, size: AppSpacing.iconMd)),
-    onChanged: context.read<HouseholdsCubit>().search,
-    style: const TextStyle(color: AppColors.ink, fontSize: 16),
-  );
+  Widget _buildSearch(BuildContext context) => TextField(decoration: const InputDecoration(fillColor: AppColors.fieldStrong, hintText: 'Search name, NIC, phone, reference no or address', prefixIcon: Icon(Icons.search_rounded, color: AppColors.muted, size: AppSpacing.iconMd)), onChanged: context.read<HouseholdsCubit>().search, style: const TextStyle(color: AppColors.ink, fontSize: 16));
 
   Widget _buildStats(HouseholdsState state) => LayoutBuilder(
     builder: (context, constraints) {
@@ -56,10 +42,7 @@ class AdminDashboardPage extends StatelessWidget {
       return Wrap(
         runSpacing: AppSpacing.md,
         spacing: AppSpacing.md,
-        children: [
-          for (final (label, value) in [('Households', state.visibleHouseholds.length), ('Members', state.visibleMembers.length), ('Males', state.maleCount), ('Females', state.femaleCount)])
-            SizedBox(width: width, child: StatTile(label: label, value: '$value')),
-        ],
+        children: [for (final (label, value) in [('Households', state.visibleHouseholds.length), ('Members', state.visibleMembers.length), ('Males', state.maleCount), ('Females', state.femaleCount)]) SizedBox(width: width, child: StatTile(label: label, value: '$value'))],
       );
     },
   );
@@ -73,13 +56,7 @@ class AdminDashboardPage extends StatelessWidget {
       spacing: AppSpacing.sm,
       children: [
         SegmentedPills(labels: const ['Households', 'Members'], onSelected: (index) => cubit.showView(HouseholdsView.values[index]), selectedIndex: state.view.index),
-        if (!hasSidePanel)
-          OutlinedButton.icon(
-            icon: const Icon(Icons.tune_rounded, size: AppSpacing.iconMd),
-            label: Text(activeCount == 0 ? 'Filters' : 'Filters ($activeCount)'),
-            onPressed: Scaffold.of(context).openDrawer,
-            style: OutlinedButton.styleFrom(minimumSize: const Size(AppSpacing.none, AppSpacing.minTouchTarget)),
-          ),
+        if (!hasSidePanel) OutlinedButton.icon(icon: const Icon(Icons.tune_rounded, size: AppSpacing.iconMd), label: Text(activeCount == 0 ? 'Filters' : 'Filters ($activeCount)'), onPressed: Scaffold.of(context).openDrawer, style: OutlinedButton.styleFrom(minimumSize: const Size(AppSpacing.none, AppSpacing.minTouchTarget))),
         if (activeCount > 0) TextButton(onPressed: cubit.clearFilters, child: const Text('Clear filters', style: TextStyle(color: AppColors.danger))),
       ],
     );
@@ -96,18 +73,15 @@ class AdminDashboardPage extends StatelessWidget {
       builder: (context, constraints) {
         final columns = (constraints.crossAxisExtent / AppSpacing.tileMinWidth).floor().clamp(1, _maxColumns);
         return SliverList.separated(
-          itemBuilder:
-              (context, row) => IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var column = 0; column < columns; column++) ...[
-                      if (column > 0) const SizedBox(width: AppSpacing.md),
-                      Expanded(child: row * columns + column < count ? _buildTile(context, state, row * columns + column) : const SizedBox.shrink()),
-                    ],
-                  ],
-                ),
-              ),
+          itemBuilder: (context, row) => IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (var column = 0; column < columns; column++) ...[
+                if (column > 0) const SizedBox(width: AppSpacing.md),
+                Expanded(child: row * columns + column < count ? _buildTile(context, state, row * columns + column) : const SizedBox.shrink()),
+              ]],
+            ),
+          ),
           itemCount: (count / columns).ceil(),
           separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
         );
@@ -152,31 +126,28 @@ class AdminDashboardPage extends StatelessWidget {
     builder: (context, constraints) {
       final hasSidePanel = constraints.maxWidth >= AppSpacing.twoPaneMinWidth;
       return Scaffold(
-        drawer:
-            hasSidePanel
-                ? null
-                : Drawer(
-                  backgroundColor: AppColors.canvas,
-                  width: AppSpacing.filterPanelWidth,
-                  child: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(AppSpacing.lg), child: BlocBuilder<HouseholdsCubit, HouseholdsState>(builder: _buildFilterPanel))),
-                ),
-        body: BlocConsumer<HouseholdsCubit, HouseholdsState>(
-          builder:
-              (context, state) => SafeArea(
-                child:
-                    hasSidePanel
-                        ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: AppSpacing.filterPanelWidth,
-                              child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xxl, AppSpacing.none, AppSpacing.xxl), child: _buildFilterPanel(context, state)),
-                            ),
-                            Expanded(child: _buildContent(context, state, hasSidePanel: true)),
-                          ],
-                        )
-                        : _buildContent(context, state, hasSidePanel: false),
+        drawer: hasSidePanel
+            ? null
+            : Drawer(
+                backgroundColor: AppColors.canvas,
+                width: AppSpacing.filterPanelWidth,
+                child: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.all(AppSpacing.lg), child: BlocBuilder<HouseholdsCubit, HouseholdsState>(builder: _buildFilterPanel))),
               ),
+        body: BlocConsumer<HouseholdsCubit, HouseholdsState>(
+          builder: (context, state) => SafeArea(
+            child: hasSidePanel
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: AppSpacing.filterPanelWidth,
+                        child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xxl, AppSpacing.none, AppSpacing.xxl), child: _buildFilterPanel(context, state)),
+                      ),
+                      Expanded(child: _buildContent(context, state, hasSidePanel: true)),
+                    ],
+                  )
+                : _buildContent(context, state, hasSidePanel: false),
+          ),
           listener: (context, state) => context.showErrorSnackBar(state.errorMessage!),
           listenWhen: (previous, current) => current.errorMessage != null && previous.errorMessage != current.errorMessage,
         ),

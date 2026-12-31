@@ -9,9 +9,7 @@ class TwoPane extends StatelessWidget {
 
   Widget _buildStack(List<Widget> children) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final (index, child) in children.indexed) ...[if (index > 0) const SizedBox(height: AppSpacing.lg), child],
-    ],
+    children: [for (final (index, child) in children.indexed) ...[if (index > 0) const SizedBox(height: AppSpacing.lg), child]],
   );
 
   @override

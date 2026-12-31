@@ -23,12 +23,7 @@ class AppDropdown extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: AppColors.line),
-            height: AppSpacing.sheetHandleHeight,
-            margin: const EdgeInsets.only(bottom: AppSpacing.lg),
-            width: AppSpacing.sheetHandleWidth,
-          ),
+          Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: AppColors.line), height: AppSpacing.sheetHandleHeight, margin: const EdgeInsets.only(bottom: AppSpacing.lg), width: AppSpacing.sheetHandleWidth),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: Row(children: [Text(label, style: const TextStyle(color: AppColors.ink, fontFamily: AppTheme.fontFamily, fontSize: 20, fontWeight: FontWeight.w500, letterSpacing: -0.3))]),
@@ -55,14 +50,5 @@ class AppDropdown extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => AppTextField(
-    key: ValueKey(value),
-    hintText: 'Select ${label.toLowerCase()}',
-    initialValue: value,
-    isRequired: isRequired,
-    label: label,
-    onTap: () => showModalBottomSheet(builder: _buildSheet, context: context, useSafeArea: true),
-    readOnly: true,
-    suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.muted, size: AppSpacing.iconMd),
-  );
+  Widget build(BuildContext context) => AppTextField(key: ValueKey(value), hintText: 'Select ${label.toLowerCase()}', initialValue: value, isRequired: isRequired, label: label, onTap: () => showModalBottomSheet(builder: _buildSheet, context: context, useSafeArea: true), readOnly: true, suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.muted, size: AppSpacing.iconMd));
 }

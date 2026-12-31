@@ -26,16 +26,15 @@ class PrimaryButton extends StatelessWidget {
         height: AppSpacing.controlHeight,
         width: double.infinity,
         child: Center(
-          child:
-              isLoading
-                  ? const AppLoader(color: AppColors.onInk)
-                  : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(text, style: const TextStyle(color: AppColors.onInk, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.2)),
-                      if (icon != null) ...[const SizedBox(width: AppSpacing.sm), Icon(icon, color: AppColors.accent, size: AppSpacing.iconMd)],
-                    ],
-                  ),
+          child: isLoading
+              ? const AppLoader(color: AppColors.onInk)
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(text, style: const TextStyle(color: AppColors.onInk, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.2)),
+                    if (icon != null) ...[const SizedBox(width: AppSpacing.sm), Icon(icon, color: AppColors.accent, size: AppSpacing.iconMd)],
+                  ],
+                ),
         ),
       ),
     ),

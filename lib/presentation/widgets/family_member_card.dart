@@ -18,12 +18,7 @@ class FamilyMemberCard extends StatelessWidget {
     child: const Text('Head', style: TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w500)),
   );
 
-  Widget _buildActionButton({required Color color, required IconData icon, required VoidCallback onPressed, required String tooltip}) => IconButton(
-    icon: Icon(icon, size: AppSpacing.iconMd),
-    onPressed: onPressed,
-    style: IconButton.styleFrom(backgroundColor: AppColors.surface, fixedSize: const Size.square(AppSpacing.iconButtonSize), foregroundColor: color),
-    tooltip: tooltip,
-  );
+  Widget _buildActionButton({required Color color, required IconData icon, required VoidCallback onPressed, required String tooltip}) => IconButton(icon: Icon(icon, size: AppSpacing.iconMd), onPressed: onPressed, style: IconButton.styleFrom(backgroundColor: AppColors.surface, fixedSize: const Size.square(AppSpacing.iconButtonSize), foregroundColor: color), tooltip: tooltip);
 
   @override
   Widget build(BuildContext context) {
@@ -52,9 +47,7 @@ class FamilyMemberCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Flexible(
-                          child: Text(member.fullName.isNotEmpty ? member.fullName : 'Unnamed Member', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.ink, fontSize: 16, fontWeight: FontWeight.w500)),
-                        ),
+                        Flexible(child: Text(member.fullName.isNotEmpty ? member.fullName : 'Unnamed Member', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.ink, fontSize: 16, fontWeight: FontWeight.w500))),
                         if (isHead) ...[const SizedBox(width: AppSpacing.sm), _buildHeadTag()],
                       ],
                     ),

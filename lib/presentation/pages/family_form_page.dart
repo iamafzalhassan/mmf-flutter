@@ -53,29 +53,11 @@ class _FamilyFormPageState extends State<FamilyFormPage> {
             AppTextField(hintText: 'Enter full name', initialValue: member.fullName, isRequired: true, label: 'Full Name', onChanged: _cubit.updateName),
             AppDropdown(isRequired: true, items: FormOptions.genders, label: 'Gender', onChanged: _cubit.updateGender, value: member.gender),
             AppTextField(hintText: 'Enter age', initialValue: member.age, inputFormatters: [FilteringTextInputFormatter.digitsOnly], isRequired: true, keyboardType: TextInputType.number, label: 'Age', onChanged: _cubit.updateAge),
-            AppTextField(
-              hintText: 'Enter phone number',
-              initialValue: member.mobile,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
-              isRequired: isHead,
-              keyboardType: TextInputType.phone,
-              label: 'Mobile No',
-              onChanged: _cubit.updateMobile,
-              validator: (value) => isHead && (value?.isEmpty ?? true) ? 'Mobile number is required for Head of Family' : _phoneError(value, 'Invalid mobile number'),
-            ),
-            AppTextField(
-              hintText: 'Enter WhatsApp number',
-              initialValue: member.whatsappNo,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
-              keyboardType: TextInputType.phone,
-              label: 'WhatsApp No',
-              onChanged: _cubit.updateWhatsappNo,
-              validator: (value) => _phoneError(value, 'Invalid WhatsApp number'),
-            ),
+            AppTextField(hintText: 'Enter phone number', initialValue: member.mobile, inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)], isRequired: isHead, keyboardType: TextInputType.phone, label: 'Mobile No', onChanged: _cubit.updateMobile, validator: (value) => isHead && (value?.isEmpty ?? true) ? 'Mobile number is required for Head of Family' : _phoneError(value, 'Invalid mobile number')),
+            AppTextField(hintText: 'Enter WhatsApp number', initialValue: member.whatsappNo, inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)], keyboardType: TextInputType.phone, label: 'WhatsApp No', onChanged: _cubit.updateWhatsappNo, validator: (value) => _phoneError(value, 'Invalid WhatsApp number')),
             AppTextField(hintText: 'Enter NIC', initialValue: member.nationalIdNo, label: 'National ID No', onChanged: _cubit.updateNic),
             AppDropdown(isRequired: true, items: FormOptions.statuses, label: 'Status', onChanged: _cubit.updateStatus, value: member.status),
-            if (member.status == 'Working Only' || member.status == 'Studying and Working')
-              AppTextField(hintText: 'Enter Occupation/Business', initialValue: member.occupation, isRequired: true, label: 'Occupation/Business', onChanged: _cubit.updateOccupation),
+            if (member.status == 'Working Only' || member.status == 'Studying and Working') AppTextField(hintText: 'Enter Occupation/Business', initialValue: member.occupation, isRequired: true, label: 'Occupation/Business', onChanged: _cubit.updateOccupation),
             AppDropdown(isRequired: true, items: FormOptions.civilStatuses, label: 'Civil Status', onChanged: _cubit.updateCivilStatus, value: member.civilStatus),
             AppDropdown(isRequired: true, items: FamilyMemberCubit.relationshipsFor(member.gender), label: 'Relationship to Head', onChanged: _cubit.updateRelationship, value: member.relationship),
           ],
@@ -116,90 +98,75 @@ class _FamilyFormPageState extends State<FamilyFormPage> {
   Widget build(BuildContext context) => Scaffold(
     body: BlocBuilder<FamilyMemberCubit, FamilyMember>(
       bloc: _cubit,
-      builder:
-          (context, member) => SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildHeader(context),
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        TwoPane(
-                          leading: [_buildPersonalInfo(member)],
-                          trailing: [
-                            SectionCard(number: '02', title: 'Special Needs', children: [CheckboxGrid(items: FormOptions.specialNeeds, onChanged: _cubit.toggleSpecialNeeds, selectedItems: member.specialNeeds)]),
-                            SectionCard(
-                              number: '03',
-                              title: 'School Education',
-                              children: [
-                                CheckboxGrid(items: FormOptions.schoolEducation, onChanged: _cubit.toggleSchoolEducation, selectedItems: member.schoolEducation),
-                                if (member.schoolEducation.contains('A/L')) ...[
-                                  const SizedBox(height: AppSpacing.lg),
-                                  AppTextField(
-                                    hintText: 'Enter A/L year (e.g. 2020)',
-                                    initialValue: member.alYear,
-                                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-                                    isRequired: true,
-                                    keyboardType: TextInputType.number,
-                                    label: 'A/L Year',
-                                    onChanged: _cubit.updateAlYear,
-                                    validator: (value) {
-                                      if (value?.isEmpty ?? true) return 'A/L year is required';
-                                      final year = int.tryParse(value!);
-                                      return year == null || year < 1950 || year > DateTime.now().year + 1 ? 'Enter a valid year' : null;
-                                    },
-                                  ),
-                                ],
-                              ],
-                            ),
-                            SectionCard(
-                              number: '04',
-                              title: 'Professional Qualifications',
-                              children: [
-                                CheckboxGrid(items: FormOptions.professionalQualifications, onChanged: _cubit.toggleProfessionalQualification, selectedItems: member.professionalQualifications),
-                                if (member.professionalQualifications.isNotEmpty) ...[
-                                  const SizedBox(height: AppSpacing.lg),
-                                  AppTextField(
-                                    hintText: 'e.g. Diploma in Nursing, BSc in Psychology, Plumbing, Electrical',
-                                    initialValue: member.professionalQualificationsDetails,
-                                    isRequired: true,
-                                    label: 'Qualification Details',
-                                    onChanged: _cubit.updateProfessionalQualificationsDetails,
-                                    validator: (value) => (value?.isEmpty ?? true) ? 'Please specify your qualifications' : null,
-                                  ),
-                                ],
-                                if (member.professionalQualifications.contains(FamilyMemberCubit.vocationalCourse)) ...[
-                                  const SizedBox(height: AppSpacing.lg),
-                                  AppTextField(
-                                    hintText: 'e.g. Plumbing, Electrical, Welding',
-                                    initialValue: member.vocationalCourseDetails,
-                                    isRequired: true,
-                                    label: 'Vocational Course Details',
-                                    onChanged: _cubit.updateVocationalCourseDetails,
-                                    validator: (value) => (value?.isEmpty ?? true) ? 'Please specify your vocational course' : null,
-                                  ),
-                                ],
-                              ],
-                            ),
-                            SectionCard(number: '05', title: 'Madarasa Education', children: [CheckboxGrid(items: FormOptions.madarasa, onChanged: _cubit.toggleMadarasa, selectedItems: member.madarasa)]),
-                            SectionCard(number: '06', title: 'Ulama Qualifications', children: [CheckboxGrid(items: FamilyMemberCubit.ulamaFor(member.gender), onChanged: _cubit.toggleUlama, selectedItems: member.ulama)]),
+      builder: (context, member) => SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildHeader(context),
+              Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TwoPane(
+                      leading: [_buildPersonalInfo(member)],
+                      trailing: [
+                        SectionCard(number: '02', title: 'Special Needs', children: [CheckboxGrid(items: FormOptions.specialNeeds, onChanged: _cubit.toggleSpecialNeeds, selectedItems: member.specialNeeds)]),
+                        SectionCard(
+                          number: '03',
+                          title: 'School Education',
+                          children: [
+                            CheckboxGrid(items: FormOptions.schoolEducation, onChanged: _cubit.toggleSchoolEducation, selectedItems: member.schoolEducation),
+                            if (member.schoolEducation.contains('A/L')) ...[
+                              const SizedBox(height: AppSpacing.lg),
+                              AppTextField(
+                                hintText: 'Enter A/L year (e.g. 2020)',
+                                initialValue: member.alYear,
+                                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+                                isRequired: true,
+                                keyboardType: TextInputType.number,
+                                label: 'A/L Year',
+                                onChanged: _cubit.updateAlYear,
+                                validator: (value) {
+                                  if (value?.isEmpty ?? true) return 'A/L year is required';
+                                  final year = int.tryParse(value!);
+                                  return year == null || year < 1950 || year > DateTime.now().year + 1 ? 'Enter a valid year' : null;
+                                },
+                              ),
+                            ],
                           ],
                         ),
-                        const SizedBox(height: AppSpacing.xxl),
-                        _buildActionButtons(context),
-                        const SizedBox(height: AppSpacing.xxl),
+                        SectionCard(
+                          number: '04',
+                          title: 'Professional Qualifications',
+                          children: [
+                            CheckboxGrid(items: FormOptions.professionalQualifications, onChanged: _cubit.toggleProfessionalQualification, selectedItems: member.professionalQualifications),
+                            if (member.professionalQualifications.isNotEmpty) ...[
+                              const SizedBox(height: AppSpacing.lg),
+                              AppTextField(hintText: 'e.g. Diploma in Nursing, BSc in Psychology, Plumbing, Electrical', initialValue: member.professionalQualificationsDetails, isRequired: true, label: 'Qualification Details', onChanged: _cubit.updateProfessionalQualificationsDetails, validator: (value) => (value?.isEmpty ?? true) ? 'Please specify your qualifications' : null),
+                            ],
+                            if (member.professionalQualifications.contains(FamilyMemberCubit.vocationalCourse)) ...[
+                              const SizedBox(height: AppSpacing.lg),
+                              AppTextField(hintText: 'e.g. Plumbing, Electrical, Welding', initialValue: member.vocationalCourseDetails, isRequired: true, label: 'Vocational Course Details', onChanged: _cubit.updateVocationalCourseDetails, validator: (value) => (value?.isEmpty ?? true) ? 'Please specify your vocational course' : null),
+                            ],
+                          ],
+                        ),
+                        SectionCard(number: '05', title: 'Madarasa Education', children: [CheckboxGrid(items: FormOptions.madarasa, onChanged: _cubit.toggleMadarasa, selectedItems: member.madarasa)]),
+                        SectionCard(number: '06', title: 'Ulama Qualifications', children: [CheckboxGrid(items: FamilyMemberCubit.ulamaFor(member.gender), onChanged: _cubit.toggleUlama, selectedItems: member.ulama)]),
                       ],
                     ),
-                  ),
-                ],
+                    const SizedBox(height: AppSpacing.xxl),
+                    _buildActionButtons(context),
+                    const SizedBox(height: AppSpacing.xxl),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
+        ),
+      ),
     ),
   );
 }

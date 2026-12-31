@@ -77,8 +77,7 @@ class _MahallaFormPageState extends State<MahallaFormPage> {
             ],
           ),
         ),
-      for (final (index, member) in state.familyMembers.indexed)
-        Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md), child: FamilyMemberCard(member: member, onRemove: () => cubit.removeFamilyMember(index), onTap: () => _openMemberForm(context, cubit, index))),
+      for (final (index, member) in state.familyMembers.indexed) Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md), child: FamilyMemberCard(member: member, onRemove: () => cubit.removeFamilyMember(index), onTap: () => _openMemberForm(context, cubit, index))),
       if (state.familyMembers.isNotEmpty) const SizedBox(height: AppSpacing.sm),
       OutlinedButton.icon(icon: const Icon(Icons.add_rounded, size: AppSpacing.iconMd), label: const Text('Add Family Member'), onPressed: () => _openMemberForm(context, cubit)),
     ],

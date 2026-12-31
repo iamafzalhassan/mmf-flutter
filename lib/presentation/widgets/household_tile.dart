@@ -12,8 +12,7 @@ class HouseholdTile extends StatelessWidget {
 
   final VoidCallback onTap;
 
-  Widget _buildMeta(IconData icon, String text) =>
-      Row(mainAxisSize: MainAxisSize.min, children: [Icon(icon, color: AppColors.muted, size: AppSpacing.iconSm), const SizedBox(width: AppSpacing.xs), Text(text, style: const TextStyle(color: AppColors.muted, fontSize: 13))]);
+  Widget _buildMeta(IconData icon, String text) => Row(mainAxisSize: MainAxisSize.min, children: [Icon(icon, color: AppColors.muted, size: AppSpacing.iconSm), const SizedBox(width: AppSpacing.xs), Text(text, style: const TextStyle(color: AppColors.muted, fontSize: 13))]);
 
   @override
   Widget build(BuildContext context) => SurfaceCard(

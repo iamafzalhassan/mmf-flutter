@@ -11,11 +11,7 @@ class BackCircleButton extends StatelessWidget {
     child: Semantics(
       button: true,
       child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          boxShadow: [BoxShadow(blurRadius: AppSpacing.shadowBlurSm, color: AppColors.ink.withValues(alpha: 0.06), offset: const Offset(AppSpacing.none, AppSpacing.shadowOffsetSm))],
-          color: AppColors.surface,
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), boxShadow: [BoxShadow(blurRadius: AppSpacing.shadowBlurSm, color: AppColors.ink.withValues(alpha: 0.06), offset: const Offset(AppSpacing.none, AppSpacing.shadowOffsetSm))], color: AppColors.surface),
         height: AppSpacing.backButtonSize,
         width: AppSpacing.backButtonSize,
         child: Material(

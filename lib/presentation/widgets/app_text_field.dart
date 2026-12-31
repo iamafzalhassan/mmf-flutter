@@ -5,22 +5,7 @@ import 'package:mmf/core/theme/app_spacing.dart';
 import 'package:mmf/core/theme/app_theme.dart';
 
 class AppTextField extends StatelessWidget {
-  const AppTextField({
-    super.key,
-    this.isRequired = false,
-    this.obscureText = false,
-    this.readOnly = false,
-    required this.label,
-    this.hintText,
-    this.initialValue,
-    this.inputFormatters,
-    this.validator,
-    this.keyboardType,
-    this.onChanged,
-    this.onFieldSubmitted,
-    this.onTap,
-    this.suffixIcon,
-  });
+  const AppTextField({super.key, this.isRequired = false, this.obscureText = false, this.readOnly = false, required this.label, this.hintText, this.initialValue, this.inputFormatters, this.validator, this.keyboardType, this.onChanged, this.onFieldSubmitted, this.onTap, this.suffixIcon});
 
   final bool isRequired;
   final bool obscureText;
@@ -55,19 +40,7 @@ class AppTextField extends StatelessWidget {
         ),
       ),
       const SizedBox(height: AppSpacing.sm),
-      TextFormField(
-        decoration: InputDecoration(hintText: hintText, suffixIcon: suffixIcon, suffixIconColor: AppColors.muted),
-        initialValue: initialValue,
-        inputFormatters: inputFormatters,
-        keyboardType: keyboardType,
-        obscureText: obscureText,
-        onChanged: onChanged,
-        onFieldSubmitted: onFieldSubmitted,
-        onTap: onTap,
-        readOnly: readOnly,
-        style: const TextStyle(color: AppColors.ink, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w400),
-        validator: validator ?? (isRequired ? (value) => (value?.isEmpty ?? true) ? 'This field is required' : null : null),
-      ),
+      TextFormField(decoration: InputDecoration(hintText: hintText, suffixIcon: suffixIcon, suffixIconColor: AppColors.muted), initialValue: initialValue, inputFormatters: inputFormatters, keyboardType: keyboardType, obscureText: obscureText, onChanged: onChanged, onFieldSubmitted: onFieldSubmitted, onTap: onTap, readOnly: readOnly, style: const TextStyle(color: AppColors.ink, fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w400), validator: validator ?? (isRequired ? (value) => (value?.isEmpty ?? true) ? 'This field is required' : null : null)),
     ],
   );
 }

@@ -13,9 +13,6 @@ class AdminPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => serviceLocator<AdminAuthCubit>(),
-    child: BlocBuilder<AdminAuthCubit, AdminAuthState>(
-      buildWhen: (previous, current) => previous.isSignedIn != current.isSignedIn,
-      builder: (context, state) => state.isSignedIn ? BlocProvider(create: (_) => serviceLocator<HouseholdsCubit>()..load(), child: const AdminDashboardPage()) : const AdminLoginPage(),
-    ),
+    child: BlocBuilder<AdminAuthCubit, AdminAuthState>(buildWhen: (previous, current) => previous.isSignedIn != current.isSignedIn, builder: (context, state) => state.isSignedIn ? BlocProvider(create: (_) => serviceLocator<HouseholdsCubit>()..load(), child: const AdminDashboardPage()) : const AdminLoginPage()),
   );
 }

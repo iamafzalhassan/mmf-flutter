@@ -34,12 +34,7 @@ class _HouseholdFilterPanelState extends State<HouseholdFilterPanel> {
 
   Widget _buildCriterion(FilterCriterion criterion) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-    child: AppDropdown(
-      items: [HouseholdFilterPanel.anyOption, ...criterion.options],
-      label: criterion.label,
-      onChanged: (value) => _setCriterion(criterion, value),
-      value: widget.filter.criteria[criterion] ?? HouseholdFilterPanel.anyOption,
-    ),
+    child: AppDropdown(items: [HouseholdFilterPanel.anyOption, ...criterion.options], label: criterion.label, onChanged: (value) => _setCriterion(criterion, value), value: widget.filter.criteria[criterion] ?? HouseholdFilterPanel.anyOption),
   );
 
   void _setCriterion(FilterCriterion criterion, String value) {
@@ -52,15 +47,7 @@ class _HouseholdFilterPanelState extends State<HouseholdFilterPanel> {
     widget.onChanged(HouseholdFilter(criteria: Map.unmodifiable(criteria), maxAge: widget.filter.maxAge, minAge: widget.filter.minAge, query: widget.filter.query));
   }
 
-  Widget _buildAgeField(String label, int? value, ValueChanged<String> onChanged) => AppTextField(
-    key: ValueKey('$label-$_resetCount'),
-    hintText: HouseholdFilterPanel.anyOption,
-    initialValue: value?.toString() ?? '',
-    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
-    keyboardType: TextInputType.number,
-    label: label,
-    onChanged: onChanged,
-  );
+  Widget _buildAgeField(String label, int? value, ValueChanged<String> onChanged) => AppTextField(key: ValueKey('$label-$_resetCount'), hintText: HouseholdFilterPanel.anyOption, initialValue: value?.toString() ?? '', inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)], keyboardType: TextInputType.number, label: label, onChanged: onChanged);
 
   void _setMaxAge(String value) => widget.onChanged(HouseholdFilter(criteria: widget.filter.criteria, maxAge: int.tryParse(value), minAge: widget.filter.minAge, query: widget.filter.query));
 

@@ -19,13 +19,9 @@ class FakeHouseholdRepository implements HouseholdRepository {
 }
 
 void main() {
-  Household household(String id, String route, List<FamilyMember> members) =>
-      Household(familiesCount: 1, address: 'ADDRESS $id', admissionNo: '', id: id, ownership: 'OWN', refNo: 'KJM-$id', route: route, members: members, createdAt: DateTime(2026));
+  Household household(String id, String route, List<FamilyMember> members) => Household(familiesCount: 1, address: 'ADDRESS $id', admissionNo: '', id: id, ownership: 'OWN', refNo: 'KJM-$id', route: route, members: members, createdAt: DateTime(2026));
 
-  final List<Household> households = <Household>[
-    household('1', 'WALEWALA', const <FamilyMember>[FamilyMember(fullName: 'MOHAMED RIZWAN', gender: 'MALE', relationship: 'HEAD OF FAMILY'), FamilyMember(fullName: 'AYSHA RIZWAN', gender: 'FEMALE', relationship: 'DAUGHTER')]),
-    household('2', 'GODELLA', const <FamilyMember>[FamilyMember(fullName: 'FATHIMA NAZEER', gender: 'FEMALE', relationship: 'HEAD OF FAMILY')]),
-  ];
+  final List<Household> households = <Household>[household('1', 'WALEWALA', const <FamilyMember>[FamilyMember(fullName: 'MOHAMED RIZWAN', gender: 'MALE', relationship: 'HEAD OF FAMILY'), FamilyMember(fullName: 'AYSHA RIZWAN', gender: 'FEMALE', relationship: 'DAUGHTER')]), household('2', 'GODELLA', const <FamilyMember>[FamilyMember(fullName: 'FATHIMA NAZEER', gender: 'FEMALE', relationship: 'HEAD OF FAMILY')])];
 
   Future<HouseholdsCubit> loadedCubit() async {
     final HouseholdsCubit cubit = HouseholdsCubit(FakeHouseholdRepository(Right<Failure, List<Household>>(households)));
